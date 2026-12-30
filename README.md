@@ -49,7 +49,7 @@ Watch the video walkthrough [here](ADD-LOOM-LINK).
 4. **Give the web server access.** Turn on its managed identity, then give it **Key Vault Secrets User** on the vault.
    *Why: the identity says who the server is. The role says what it can do.*
 
-5. **Check the monitoring.** Chart **CPU percentage** (Max), then run a short load test and measure DTU.
+5. **Check the monitoring.** Chart **DTU percentage** (Max), then run a short load test.
    *Why: it shows the database is live and how close it is to its limit.*
 
 **What I built**
@@ -70,15 +70,15 @@ Watch the video walkthrough [here](ADD-LOOM-LINK).
 
 ![Key Vault role assignments showing vm-web-01 with the Key Vault Secrets User role](images/role.png)
 
-**The database is live and reporting metrics (before the load test):**
+**The database is live, and a load test pushed it to 100% of its 5 DTUs:**
 
-![Azure Monitor chart of CPU percentage for sqldb-app, peaking at 4 percent](images/metrics.png)
+![Azure Monitor chart of DTU percentage for sqldb-app, spiking to 100 percent during the load test](images/metrics.png)
 
-**Under load, the database reached 100% of its 5 DTUs:**
+**CPU was the limit:**
 
-![Query results showing DTU limit of 5 and DTU percentage reaching 100, driven by CPU](images/dtu.png)
+![Query results showing CPU at 100 percent, data and log at 0, and DTU at 100](images/dtu.png)
 
-*DTU combines compute, memory and disk activity. DTU percentage follows whichever measure is highest, so CPU was the limit here.*
+*DTU combines compute, memory and disk activity. DTU percentage follows whichever measure is highest.*
 
 ## Clean up
 
