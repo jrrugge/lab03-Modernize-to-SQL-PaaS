@@ -2,7 +2,7 @@
 
 **Goal:** replace a self-managed database server with a managed Azure SQL database, and keep its password out of the code.
 
-**Time:** 60 minutes | **Cost:** about $0.03 an hour | **Built with:** Azure portal, Azure SQL Database, Key Vault, managed identity, Azure Monitor
+**Built with:** Azure portal, Azure SQL Database, Key Vault, managed identity and Azure Monitor
 
 ## Video walkthrough
 
@@ -10,7 +10,8 @@ Watch the video walkthrough [here](ADD-LOOM-LINK).
 
 ## Why it matters
 
-If an ecommerce site keeps its database password in the code and that code leaks, customer data is at risk. Here the password lives in a vault, and the web server gets read-only access without needing a password of its own.
+- **Less time managing servers.** Running your own database server means patching it, backing it up and fixing it. With platform as a service (PaaS), Microsoft does that, so the team can focus on the data and the customer.
+- **Less risk of a breach.** If an ecommerce site keeps its database password in the code and that code leaks, customer data is at risk. Here the password lives in a vault, and only approved identities can read it.
 
 ## Key services
 
