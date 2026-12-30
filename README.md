@@ -1,4 +1,4 @@
-# LAB 03: Modernize to PaaS & Secure Secrets
+# Modernize to PaaS & Secure Secrets
 
 **Goal:** replace a self-managed database server with a managed Azure SQL database, and keep its password out of the code.
 
