@@ -2,7 +2,7 @@
 
 **Goal:** replace a self-managed database server with a managed Azure SQL database, and keep its password out of the code.
 
-**Time:** 60 minutes | **Cost:** about $0.03 an hour | **Built with:** Azure portal, Azure SQL Database, Key Vault, managed identity, Azure Monitor
+**Built with:** Azure portal, Azure SQL Database, Key Vault, managed identity and Azure Monitor
 
 ## Video walkthrough
 
