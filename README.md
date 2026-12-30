@@ -2,7 +2,7 @@
 
 **Goal:** replace a self-managed database server with a managed Azure SQL database, and keep its password out of the code.
 
-**Built with:** Azure portal, Azure SQL Database, Key Vault, managed identity and Azure Monitor
+**Built with:** Azure portal, Azure CLI, Azure SQL Database, Key Vault, managed identity and Azure Monitor
 
 ## Video walkthrough
 
@@ -49,18 +49,20 @@ Watch the video walkthrough [here](ADD-LOOM-LINK).
 4. **Give the web server access.** Turn on its managed identity, then give it **Key Vault Secrets User** on the vault.
    *Why: the identity says who the server is. The role says what it can do.*
 
-5. **Check the monitoring.** Chart **DTU percentage** (Max) for the database.
-   *Why: it shows how much of the database's capacity is in use.*
+5. **Check the monitoring.** Chart **CPU percentage** (Max), then run a short load test and measure DTU.
+   *Why: it shows the database is live and how close it is to its limit.*
 
-**What I built** (East US)
+**What I built**
 
-| Resource | Name |
-| --- | --- |
-| Resource group | `rg-lab03-jrugge` |
-| SQL server | `sql-server-jrugge` |
-| SQL database | `sqldb-app` |
-| Key Vault | `kv-lab03-jrugge` |
-| Web server, from [Lab 02](https://github.com/jrrugge/lab02-secure-2-tier-web-application) | `vm-web-01` |
+| Resource | Name | Region |
+| --- | --- | --- |
+| Resource group | `rg-lab03-jrugge` | Central US |
+| SQL server | `sql-server-jrugge` | Central US |
+| SQL database | `sqldb-app` | Central US |
+| Key Vault | `kv-lab03-jrugge` | Central US |
+| Web server, from [Lab 02](https://github.com/jrrugge/lab02-secure-2-tier-web-application) | `vm-web-01` | East US |
+
+*My subscription could not create a SQL server in East US, so the database and vault are in Central US.*
 
 ## Prove it works
 
@@ -68,13 +70,19 @@ Watch the video walkthrough [here](ADD-LOOM-LINK).
 
 ![Key Vault role assignments showing vm-web-01 with the Key Vault Secrets User role](images/role.png)
 
-**The database is live and reporting metrics:**
+**The database is live and reporting metrics (before the load test):**
 
-![Azure Monitor chart of DTU percentage for sqldb-app](images/metrics.png)
+![Azure Monitor chart of CPU percentage for sqldb-app, peaking at 4 percent](images/metrics.png)
+
+**Under load, the database reached 100% of its 5 DTUs:**
+
+![Query results showing DTU limit of 5 and DTU percentage reaching 100, driven by CPU](images/dtu.png)
+
+*DTU combines compute, memory and disk activity. DTU percentage follows whichever measure is highest, so CPU was the limit here.*
 
 ## Clean up
 
-Delete `rg-lab03-jrugge` and `rg-lab02-jr2tierwebapp`. Left running, the lab costs about $20 a month. Key Vault keeps a deleted vault's name reserved for up to 90 days unless you purge it.
+Delete `rg-lab03-jrugge` and `rg-lab02-jr2tierwebapp`. The lab costs about $0.10 an hour, or about $75 a month if left running. Most of that is the web server. Key Vault keeps a deleted vault's name reserved for up to 90 days unless you purge it.
 
 ---
 
@@ -90,7 +98,7 @@ Delete `rg-lab03-jrugge` and `rg-lab02-jr2tierwebapp`. Left running, the lab cos
 | Built by hand | Terraform and a pipeline with approvals | Free tools |
 | **Total** | | **About $400** |
 
-*Estimates in US dollars for East US, checked December 2026. They cover the database and vault only, before storage, traffic and extra backups. Check current prices in the [Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculator/).*
+*Estimates in US dollars, based on East US prices, checked December 2026. They cover the database and vault only, before storage, traffic and extra backups. Check current prices in the [Azure Pricing Calculator](https://azure.microsoft.com/pricing/calculator/).*
 
 ---
 
