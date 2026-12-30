@@ -52,7 +52,7 @@ Watch the video walkthrough [here](ADD-LOOM-LINK).
 5. **Check the monitoring.** Chart **DTU percentage** (Max), then run a short load test.
    *Why: it shows the database is live and how close it is to its limit.*
 
-**What I built**
+**What I built & Naming convention**
 
 | Resource | Name | Region |
 | --- | --- | --- |
